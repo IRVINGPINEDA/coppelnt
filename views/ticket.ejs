@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket de Compra</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main class="container">
+        <div class="ticket-container">
+            <h1>Compra Realizada con Exito!</h1>
+            
+            <div class="ticket-info">
+                <h2>Detalles de la Compra</h2>
+                <p><strong>ID de Compra:</strong> <%= compra.id %></p>
+                <p><strong>Fecha:</strong> <%= new Date(compra.fecha_compra).toLocaleString() %></p>
+                <p><strong>Cliente:</strong> <%= compra.usuario_nombre %></p>
+            </div>
+
+            <table class="ticket-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio Unitario</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% compra.detalles.forEach(detalle => { %>
+                        <tr>
+                            <td><%= detalle.producto_nombre %></td>
+                            <td><%= detalle.cantidad %></td>
+                            <td>$<%= parseFloat(detalle.precio_unitario).toFixed(2) %></td>
+                            <td>$<%= (parseFloat(detalle.cantidad) * parseFloat(detalle.precio_unitario)).toFixed(2) %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3"><strong>TOTAL</strong></td>
+                        <td><strong>$<%= parseFloat (compra.total).toFixed(2) %></strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="ticket-actions">
+                <a href="/compra/<%= compra.id %>/pdf" class="btn btn-primary" target="_blank">
+                    Descargar PDF
+                </a>
+                <a href="/historial" class="btn btn-secondary">
+                    Ver Historial
+                </a>
+                <a href="/" class="btn btn-success">
+                    Seguir Comprando
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>
